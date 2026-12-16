@@ -1,0 +1,32 @@
+<div class="contenedor">
+  <h1>{{ config.nombreApp }}</h1>
+
+  <div class="barra-sesion">
+    <span>Estado: {{ auth.estaLogueado() ? 'Conectado' : 'Desconectado' }}</span>
+    <button (click)="auth.iniciarSesion()" *ngIf="!auth.estaLogueado()">Iniciar sesion</button>
+    <button (click)="auth.cerrarSesion()" *ngIf="auth.estaLogueado()">Cerrar sesion</button>
+    <a routerLink="/admin">Ir a zona protegida</a>
+  </div>
+
+  <div class="formulario">
+    <h3>Agregar videojuego</h3>
+    <input type="text" [(ngModel)]="titulo" placeholder="Titulo del juego" />
+    <input type="text" [(ngModel)]="genero" placeholder="Genero" />
+    <button (click)="guardar()">Guardar</button>
+  </div>
+
+  <h3>Lista en Redux (desde Express API)</h3>
+  <ul>
+    <li *ngFor="let j of juegos$ | async">
+      <strong>{{ j.titulo }}</strong> - {{ j.genero }}
+    </li>
+  </ul>
+
+  <h3>Respaldo local en Dexie (IndexedDB)</h3>
+  <button (click)="cargarDesdeDexie()">Actualizar vista Dexie</button>
+  <ul>
+    <li *ngFor="let d of juegosDexie">
+      {{ d.titulo }} ({{ d.genero }})
+    </li>
+  </ul>
+</div>
